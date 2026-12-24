@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estúdio Postal ✦ Selos & Carimbos</title>
+  <title>Estúdio Postal v2 ✦ Selos, Carimbos & Envelopes</title>
   <style>
     :root {
       --bg: #1c1714;
@@ -26,7 +26,7 @@
       color: var(--text);
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 365px 1fr;
+      grid-template-columns: 380px 1fr;
     }
 
     .sidebar {
@@ -35,7 +35,7 @@
       padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       max-height: 100vh;
       overflow-y: auto;
     }
@@ -46,13 +46,25 @@
     .brand {
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .brand h1 { font-size: 1.12rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
-    .brand p { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .brand h1 { font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .brand p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .ver-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(217, 119, 54, 0.2);
+      border: 1px solid rgba(217, 119, 54, 0.45);
+      color: #f6d5bc;
+    }
 
     .group { display: flex; flex-direction: column; gap: 5px; }
     .group label {
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
@@ -61,23 +73,29 @@
 
     .mode-tabs {
       display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .shape-tabs {
+      display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .mode-btn {
+    .mode-btn, .shape-btn {
       background: var(--input-bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      border-radius: 10px;
-      padding: 8px 5px;
-      font-size: 0.74rem;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
       text-align: center;
     }
-    .mode-btn.active {
+    .mode-btn.active, .shape-btn.active {
       background: rgba(217, 119, 54, 0.22);
       border-color: var(--accent);
       color: #fff;
@@ -88,15 +106,29 @@
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       color: var(--text);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-family: inherit;
       outline: none;
     }
     input[type="text"]:focus { border-color: var(--accent); }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .date-row { display: flex; gap: 5px; }
+    .btn-mini {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 0 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-mini:hover { border-color: var(--accent); color: #fff; }
 
     .upload-row { display: flex; gap: 6px; }
     .btn-upload {
@@ -106,7 +138,7 @@
       color: #f6d5bc;
       border-radius: 9px;
       padding: 8px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-align: center;
       cursor: pointer;
@@ -121,7 +153,6 @@
     }
     .hidden { display: none !important; }
 
-    /* Ícones */
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -131,8 +162,8 @@
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 9px;
-      height: 36px;
-      font-size: 1.05rem;
+      height: 35px;
+      font-size: 1rem;
       cursor: pointer;
       transition: transform 0.12s, border-color 0.15s;
     }
@@ -142,14 +173,13 @@
       border-color: var(--accent);
     }
 
-    /* Paletas */
     .palette-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
     .swatch {
-      height: 28px;
+      height: 26px;
       border-radius: 8px;
       border: 2px solid transparent;
       cursor: pointer;
@@ -159,19 +189,33 @@
     .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
     .swatch i { flex: 1; display: block; }
 
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .slider-row span { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+
     .toggles { display: flex; flex-direction: column; gap: 6px; }
     .toggle-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: var(--input-bg);
       border: 1px solid var(--border);
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 9px;
       cursor: pointer;
     }
-    .toggle-item input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .toggle-item input { accent-color: var(--accent); width: 14px; height: 14px; }
 
     .actions {
       display: flex;
@@ -204,7 +248,6 @@
       cursor: pointer;
     }
 
-    /* Palco */
     .stage {
       display: flex;
       flex-direction: column;
@@ -225,7 +268,7 @@
       background-color: #241e1a;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 36px;
+      padding: 32px;
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
       display: flex;
       align-items: center;
@@ -233,13 +276,11 @@
       max-width: 100%;
     }
 
-    .desk-mat.paper-bg {
-      background: #f5ede2;
-    }
+    .desk-mat.paper-bg { background: #f5ede2; }
 
     canvas#previewCanvas {
-      max-width: min(460px, 80vw);
-      max-height: 68vh;
+      max-width: min(640px, 84vw);
+      max-height: 70vh;
       width: auto;
       height: auto;
       display: block;
@@ -249,13 +290,13 @@
       font-size: 0.77rem;
       color: var(--muted);
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       body { grid-template-columns: 1fr; }
       .sidebar { max-height: none; border-right: none; border-bottom: 1px solid var(--border); }
-      .desk-mat { padding: 20px; }
+      .desk-mat { padding: 18px; }
     }
 
     @media print {
@@ -263,15 +304,18 @@
       .sidebar, .hint { display: none !important; }
       .stage { padding: 0 !important; }
       .desk-mat { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-      canvas#previewCanvas { max-width: 90mm !important; max-height: 90mm !important; }
+      canvas#previewCanvas { max-width: 160mm !important; max-height: 120mm !important; }
     }
   </style>
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand">
-      <h1>📮 Estúdio Postal</h1>
-      <p>Monte selos picotados e carimbos retrô pra stories ou cartinhas.</p>
+      <div>
+        <h1>📮 Estúdio Postal</h1>
+        <p>Selos picotados, carimbos retrô e envelope craft.</p>
+      </div>
+      <span class="ver-pill">v2</span>
     </div>
 
     <div class="group">
@@ -279,7 +323,17 @@
       <div class="mode-tabs">
         <button type="button" class="mode-btn active" data-mode="stamp">Selo</button>
         <button type="button" class="mode-btn" data-mode="postmark">Carimbo</button>
-        <button type="button" class="mode-btn" data-mode="combo">Kit Combo</button>
+        <button type="button" class="mode-btn" data-mode="combo">Combo</button>
+        <button type="button" class="mode-btn" data-mode="envelope">Envelope</button>
+      </div>
+    </div>
+
+    <div class="group" id="stampShapeGroup">
+      <label>Formato do Carimbo</label>
+      <div class="shape-tabs">
+        <button type="button" class="shape-btn active" data-shape="circle">● Circular</button>
+        <button type="button" class="shape-btn" data-shape="passport">▭ Passaporte</button>
+        <button type="button" class="shape-btn" data-shape="airmail">△ Aéreo</button>
       </div>
     </div>
 
@@ -322,13 +376,32 @@
       </div>
       <div class="group">
         <label>Data (Carimbo)</label>
-        <input type="text" id="inDate" value="24 DEZ 2026" maxlength="14" />
+        <div class="date-row">
+          <input type="text" id="inDate" maxlength="14" />
+          <button type="button" class="btn-mini" id="todayBtn" title="Usar data de hoje">Hoje</button>
+        </div>
       </div>
     </div>
 
     <div class="group">
       <label>Legenda / Rodapé</label>
       <input type="text" id="inFooter" value="correio das férias" maxlength="24" />
+    </div>
+
+    <div class="group hidden" id="envelopeFields">
+      <label>Endereço no Envelope</label>
+      <div class="two-col">
+        <input type="text" id="inTo" placeholder="Para..." value="Para: Você" maxlength="28" />
+        <input type="text" id="inFrom" placeholder="De..." value="De: Guará" maxlength="24" />
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Inclinação do Carimbo</label>
+      <div class="slider-row">
+        <input type="range" id="inAngle" min="-28" max="28" value="-10" />
+        <span id="angleVal">-10°</span>
+      </div>
     </div>
 
     <div class="group">
@@ -344,7 +417,7 @@
           <input type="checkbox" id="optDistress" checked />
         </label>
         <label class="toggle-item">
-          <span>Ondinhas postais no carimbo</span>
+          <span>Ondinhas postais (circular)</span>
           <input type="checkbox" id="optWaves" checked />
         </label>
         <label class="toggle-item">
@@ -355,18 +428,18 @@
     </div>
 
     <div class="actions">
-      <button type="button" class="btn-primary" id="downloadBtn">⬇ Baixar PNG Transparente (Adesivo)</button>
+      <button type="button" class="btn-primary" id="downloadBtn">⬇ Baixar PNG Transparente</button>
       <button type="button" class="btn-secondary" id="printBtn">🖨 Imprimir</button>
     </div>
   </aside>
 
   <main class="stage">
     <div class="desk-mat" id="deskMat">
-      <canvas id="previewCanvas" width="900" height="900"></canvas>
+      <canvas id="previewCanvas" width="960" height="960"></canvas>
     </div>
     <p class="hint">
-      O PNG já sai com <strong>fundo transparente</strong> — é só arrastar direto pros Stories ou colar numa cartinha.<br />
-      No modo <strong>Kit Combo</strong>, o carimbo cruza por cima do selo como uma carta real!
+      No modo <strong>Selo</strong>, <strong>Carimbo</strong> e <strong>Combo</strong> o PNG sai com <strong>fundo transparente</strong> pros Stories.<br />
+      No modo <strong>Envelope</strong> você monta a cartinha craft completa pronta pra imprimir ou compartilhar!
     </p>
   </main>
 
@@ -382,7 +455,17 @@
       { name: "Carimbo Preto", paper: "#f3f1ed", ink: "#242220", dark: "#1a1918" }
     ];
 
+    const MONTHS_PT = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+
+    function getTodayFormatted() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mmm = MONTHS_PT[now.getMonth()];
+      return `${dd} ${mmm} ${now.getFullYear()}`;
+    }
+
     let mode = "stamp";
+    let stampShape = "circle";
     let currentPalette = PALETTES[0];
     let currentIcon = "sunflower";
     let uploadedImg = null;
@@ -396,12 +479,23 @@
     const inCity = document.getElementById("inCity");
     const inDate = document.getElementById("inDate");
     const inFooter = document.getElementById("inFooter");
+    const inTo = document.getElementById("inTo");
+    const inFrom = document.getElementById("inFrom");
+    const inAngle = document.getElementById("inAngle");
+    const angleVal = document.getElementById("angleVal");
     const optDistress = document.getElementById("optDistress");
     const optWaves = document.getElementById("optWaves");
     const optPaperBg = document.getElementById("optPaperBg");
     const inImage = document.getElementById("inImage");
     const uploadLabel = document.getElementById("uploadLabel");
     const clearImageBtn = document.getElementById("clearImageBtn");
+    const envelopeFields = document.getElementById("envelopeFields");
+
+    inDate.value = getTodayFormatted();
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      inDate.value = getTodayFormatted();
+      render();
+    });
 
     // Paletas
     const paletteGrid = document.getElementById("paletteGrid");
@@ -426,6 +520,21 @@
         mode = btn.dataset.mode;
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+        envelopeFields.classList.toggle("hidden", mode !== "envelope");
+        render();
+      });
+    });
+
+    // Formatos de carimbo
+    document.querySelectorAll(".shape-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stampShape = btn.dataset.shape;
+        document.querySelectorAll(".shape-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (mode === "stamp") {
+          mode = "postmark";
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "postmark"));
+        }
         render();
       });
     });
@@ -466,23 +575,26 @@
       render();
     });
 
+    inAngle.addEventListener("input", () => {
+      angleVal.textContent = `${inAngle.value}°`;
+      render();
+    });
+
     optPaperBg.addEventListener("change", () => {
       deskMat.classList.toggle("paper-bg", optPaperBg.checked);
     });
 
-    [inHeader, inValue, inCity, inDate, inFooter, optDistress, optWaves].forEach((el) => {
+    [inHeader, inValue, inCity, inDate, inFooter, inTo, inFrom, optDistress, optWaves].forEach((el) => {
       el.addEventListener("input", render);
       el.addEventListener("change", render);
     });
 
-    // Desenha selo postal com borda picotada real
     function drawPerforatedRect(targetCtx, x, y, w, h, r, step) {
       targetCtx.save();
       targetCtx.beginPath();
       targetCtx.rect(x, y, w, h);
       targetCtx.fill();
 
-      // Recorta os dentinhos em volta
       targetCtx.globalCompositeOperation = "destination-out";
       for (let px = x; px <= x + w; px += step) {
         targetCtx.beginPath();
@@ -499,6 +611,16 @@
       targetCtx.restore();
     }
 
+    function roundRectPath(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
     function drawIconSymbol(c, icon, cx, cy, size, color) {
       c.save();
       c.translate(cx, cy);
@@ -506,7 +628,6 @@
       c.strokeStyle = color;
 
       if (icon === "sunflower") {
-        // Pétalas
         for (let i = 0; i < 12; i++) {
           c.save();
           c.rotate((i * Math.PI) / 6);
@@ -515,8 +636,6 @@
           c.fill();
           c.restore();
         }
-        // Miolo vazado
-        c.globalCompositeOperation = "source-over";
         c.fillStyle = currentPalette.dark;
         c.beginPath();
         c.arc(0, 0, size * 0.22, 0, Math.PI * 2);
@@ -554,16 +673,12 @@
         c.beginPath();
         c.ellipse(0, size * 0.14, size * 0.24, size * 0.2, 0, 0, Math.PI * 2);
         c.fill();
-        const toes = [
-          [-0.28, -0.1], [-0.1, -0.28], [0.1, -0.28], [0.28, -0.1]
-        ];
-        toes.forEach(([tx, ty]) => {
+        [[-0.28, -0.1], [-0.1, -0.28], [0.1, -0.28], [0.28, -0.1]].forEach(([tx, ty]) => {
           c.beginPath();
           c.ellipse(tx * size, ty * size, size * 0.09, size * 0.12, tx * 0.7, 0, Math.PI * 2);
           c.fill();
         });
       } else if (icon === "fox") {
-        // Silhueta minimalista de raposinha / guará
         c.beginPath();
         c.moveTo(0, size * 0.36);
         c.lineTo(-size * 0.36, -size * 0.06);
@@ -590,7 +705,7 @@
         const x = Math.random() * w;
         const y = Math.random() * h;
         const r = Math.random() * 2.1 + 0.4;
-        c.globalAlpha = Math.random() * 0.5;
+        c.globalAlpha = Math.random() * 0.48;
         c.beginPath();
         c.arc(x, y, r, 0, Math.PI * 2);
         c.fill();
@@ -619,11 +734,9 @@
       const x = cx - sw / 2;
       const y = cy - sh / 2;
 
-      // Papel picotado
       c.fillStyle = p.paper;
       drawPerforatedRect(c, x, y, sw, sh, 12 * scale, 34 * scale);
 
-      // Moldura interna
       const pad = 34 * scale;
       const ix = x + pad;
       const iy = y + pad;
@@ -634,7 +747,6 @@
       c.lineWidth = 4 * scale;
       c.strokeRect(ix, iy, iw, ih);
 
-      // Topo: Título + Valor
       c.fillStyle = p.ink;
       c.textBaseline = "top";
       c.font = `800 ${Math.round(30 * scale)}px "Courier New", monospace`;
@@ -642,10 +754,8 @@
       c.fillText((inHeader.value.trim() || "BRASIL").toUpperCase(), ix + 18 * scale, iy + 18 * scale);
 
       c.textAlign = "right";
-      c.font = `800 ${Math.round(30 * scale)}px "Courier New", monospace`;
       c.fillText(inValue.value.trim() || "2026", ix + iw - 18 * scale, iy + 18 * scale);
 
-      // Janela da arte/foto
       const artTop = iy + 68 * scale;
       const artH = ih - 140 * scale;
       const artX = ix + 18 * scale;
@@ -668,18 +778,16 @@
       c.lineWidth = 2.5 * scale;
       c.strokeRect(artX, artTop, artW, artH);
 
-      // Rodapé
       c.fillStyle = p.dark;
       c.textAlign = "center";
       c.textBaseline = "middle";
       c.font = `700 ${Math.round(23 * scale)}px "Courier New", monospace`;
       c.fillText((inFooter.value.trim() || "correio das férias").toLowerCase(), cx, iy + ih - 34 * scale);
 
-      // Sombra suave
       ctx.save();
       ctx.shadowColor = "rgba(0,0,0,0.32)";
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetY = 12;
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 10;
       ctx.drawImage(off, 0, 0);
       ctx.restore();
     }
@@ -698,103 +806,246 @@
       });
     }
 
-    function renderPostmarkLayer(W, H, cx, cy, scale, angleDeg = -8) {
+    function renderPostmarkLayer(W, H, cx, cy, scale, angleDeg) {
       const off = document.createElement("canvas");
       off.width = W;
       off.height = H;
       const c = off.getContext("2d");
 
       const p = currentPalette;
-      const inkColor = mode === "combo" ? p.dark : p.ink;
+      const inkColor = (mode === "combo" || mode === "envelope") ? p.dark : p.ink;
+      const cityText = (inCity.value.trim() || "GURUPI • TO").toUpperCase();
+      const dateText = (inDate.value.trim() || getTodayFormatted()).toUpperCase();
+      const footText = (inFooter.value.trim() || "CORREIO").toUpperCase().slice(0, 18);
 
       c.save();
       c.translate(cx, cy);
       c.rotate((angleDeg * Math.PI) / 180);
-
-      // Ondinhas laterais de cancelamento postal
-      if (optWaves.checked) {
-        c.strokeStyle = inkColor;
-        c.lineWidth = 4.5 * scale;
-        c.lineCap = "round";
-        for (let row = -2; row <= 2; row++) {
-          const yOff = row * 34 * scale;
-          c.beginPath();
-          for (let wx = 175 * scale; wx <= 385 * scale; wx += 8 * scale) {
-            const wy = yOff + Math.sin((wx / (24 * scale))) * (10 * scale);
-            if (wx === 175 * scale) c.moveTo(wx, wy);
-            else c.lineTo(wx, wy);
-          }
-          c.stroke();
-        }
-      }
-
-      // Círculos concêntricos do carimbo
       c.strokeStyle = inkColor;
-      c.lineWidth = 7 * scale;
-      c.beginPath();
-      c.arc(0, 0, 155 * scale, 0, Math.PI * 2);
-      c.stroke();
-
-      c.lineWidth = 3 * scale;
-      c.beginPath();
-      c.arc(0, 0, 108 * scale, 0, Math.PI * 2);
-      c.stroke();
-
-      // Texto curvo superior e inferior
       c.fillStyle = inkColor;
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.font = `800 ${Math.round(24 * scale)}px "Courier New", monospace`;
 
-      const cityText = (inCity.value.trim() || "GURUPI • TO").toUpperCase();
-      drawCircularText(c, cityText, 0, 0, 132 * scale, -Math.PI * 0.82, -Math.PI * 0.18, false);
+      if (stampShape === "circle") {
+        if (optWaves.checked) {
+          c.lineWidth = 4.5 * scale;
+          c.lineCap = "round";
+          for (let row = -2; row <= 2; row++) {
+            const yOff = row * 34 * scale;
+            c.beginPath();
+            for (let wx = 175 * scale; wx <= 385 * scale; wx += 8 * scale) {
+              const wy = yOff + Math.sin(wx / (24 * scale)) * (10 * scale);
+              if (wx === 175 * scale) c.moveTo(wx, wy);
+              else c.lineTo(wx, wy);
+            }
+            c.stroke();
+          }
+        }
 
-      const footText = (inFooter.value.trim() || "CORREIO").toUpperCase().slice(0, 18);
-      drawCircularText(c, footText, 0, 0, 132 * scale, Math.PI * 0.80, Math.PI * 0.20, true);
+        c.lineWidth = 7 * scale;
+        c.beginPath();
+        c.arc(0, 0, 155 * scale, 0, Math.PI * 2);
+        c.stroke();
 
-      // Faixa central de data
-      c.beginPath();
-      c.moveTo(-98 * scale, -28 * scale);
-      c.lineTo(98 * scale, -28 * scale);
-      c.moveTo(-98 * scale, 28 * scale);
-      c.lineTo(98 * scale, 28 * scale);
-      c.lineWidth = 3 * scale;
-      c.stroke();
+        c.lineWidth = 3 * scale;
+        c.beginPath();
+        c.arc(0, 0, 108 * scale, 0, Math.PI * 2);
+        c.stroke();
 
-      c.font = `800 ${Math.round(24 * scale)}px "Courier New", monospace`;
-      c.fillText((inDate.value.trim() || "24 DEZ 2026").toUpperCase(), 0, 0);
+        c.font = `800 ${Math.round(24 * scale)}px "Courier New", monospace`;
+        drawCircularText(c, cityText, 0, 0, 132 * scale, -Math.PI * 0.82, -Math.PI * 0.18, false);
+        drawCircularText(c, footText, 0, 0, 132 * scale, Math.PI * 0.80, Math.PI * 0.20, true);
 
-      // Mini estrelinhas
-      c.font = `700 ${Math.round(22 * scale)}px sans-serif`;
-      c.fillText("✦", 0, -56 * scale);
-      c.fillText("✦", 0, 56 * scale);
+        c.beginPath();
+        c.moveTo(-98 * scale, -28 * scale);
+        c.lineTo(98 * scale, -28 * scale);
+        c.moveTo(-98 * scale, 28 * scale);
+        c.lineTo(98 * scale, 28 * scale);
+        c.lineWidth = 3 * scale;
+        c.stroke();
+
+        c.font = `800 ${Math.round(24 * scale)}px "Courier New", monospace`;
+        c.fillText(dateText, 0, 0);
+
+        c.font = `700 ${Math.round(22 * scale)}px sans-serif`;
+        c.fillText("✦", 0, -56 * scale);
+        c.fillText("✦", 0, 56 * scale);
+      }
+
+      else if (stampShape === "passport") {
+        // Carimbo retangular de passaporte
+        const rw = 360 * scale;
+        const rh = 220 * scale;
+        c.lineWidth = 7 * scale;
+        roundRectPath(c, -rw / 2, -rh / 2, rw, rh, 24 * scale);
+        c.stroke();
+
+        c.lineWidth = 2.8 * scale;
+        roundRectPath(c, -rw / 2 + 14 * scale, -rh / 2 + 14 * scale, rw - 28 * scale, rh - 28 * scale, 16 * scale);
+        c.stroke();
+
+        c.font = `800 ${Math.round(20 * scale)}px "Courier New", monospace`;
+        c.fillText("★ ENTRADA POSTAL ★", 0, -64 * scale);
+
+        c.beginPath();
+        c.moveTo(-rw / 2 + 30 * scale, -40 * scale);
+        c.lineTo(rw / 2 - 30 * scale, -40 * scale);
+        c.moveTo(-rw / 2 + 30 * scale, 40 * scale);
+        c.lineTo(rw / 2 - 30 * scale, 40 * scale);
+        c.lineWidth = 2.5 * scale;
+        c.stroke();
+
+        c.font = `800 ${Math.round(30 * scale)}px "Courier New", monospace`;
+        c.fillText(cityText.slice(0, 14), 0, -6 * scale);
+
+        c.font = `700 ${Math.round(22 * scale)}px "Courier New", monospace`;
+        c.fillText(dateText, 0, 22 * scale);
+
+        c.font = `700 ${Math.round(18 * scale)}px "Courier New", monospace`;
+        c.fillText(footText.slice(0, 20), 0, 66 * scale);
+      }
+
+      else if (stampShape === "airmail") {
+        // Carimbo triangular de correio aéreo
+        const r = 205 * scale;
+        const pts = [
+          [0, -r * 0.85],
+          [r * 0.96, r * 0.62],
+          [-r * 0.96, r * 0.62]
+        ];
+
+        c.lineWidth = 7 * scale;
+        c.lineJoin = "round";
+        c.beginPath();
+        c.moveTo(pts[0][0], pts[0][1]);
+        c.lineTo(pts[1][0], pts[1][1]);
+        c.lineTo(pts[2][0], pts[2][1]);
+        c.closePath();
+        c.stroke();
+
+        c.lineWidth = 2.8 * scale;
+        c.beginPath();
+        c.moveTo(0, -r * 0.65);
+        c.lineTo(r * 0.76, r * 0.49);
+        c.lineTo(-r * 0.76, r * 0.49);
+        c.closePath();
+        c.stroke();
+
+        c.font = `800 ${Math.round(20 * scale)}px "Courier New", monospace`;
+        c.fillText("✈ PAR AVION", 0, -18 * scale);
+
+        c.font = `800 ${Math.round(22 * scale)}px "Courier New", monospace`;
+        c.fillText(cityText.slice(0, 13), 0, 26 * scale);
+
+        c.font = `700 ${Math.round(19 * scale)}px "Courier New", monospace`;
+        c.fillText(dateText, 0, 64 * scale);
+      }
 
       c.restore();
 
       if (optDistress.checked) applyDistress(c, W, H, 2800);
 
       ctx.save();
-      ctx.globalAlpha = mode === "combo" ? 0.86 : 0.96;
+      ctx.globalAlpha = (mode === "combo" || mode === "envelope") ? 0.86 : 0.96;
       ctx.drawImage(off, 0, 0);
       ctx.restore();
     }
 
+    function renderEnvelope(W, H) {
+      const p = currentPalette;
+      const ex = 60, ey = 70, ew = W - 120, eh = H - 140;
+
+      // Sombra e corpo kraft do envelope
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.42)";
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 16;
+      ctx.fillStyle = "#e6d7c3";
+      roundRectPath(ctx, ex, ey, ew, eh, 16);
+      ctx.fill();
+      ctx.restore();
+
+      // Textura suave de fibra de papel
+      ctx.save();
+      roundRectPath(ctx, ex, ey, ew, eh, 16);
+      ctx.clip();
+      for (let i = 0; i < 1600; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "rgba(120,85,55,0.06)" : "rgba(255,255,255,0.08)";
+        ctx.fillRect(ex + Math.random() * ew, ey + Math.random() * eh, 2, 2);
+      }
+
+      // Faixa diagonal vermelha/terracota estilo correio aéreo nas bordas
+      ctx.strokeStyle = p.ink;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 10;
+      ctx.setLineDash([28, 18]);
+      ctx.strokeRect(ex + 10, ey + 10, ew - 20, eh - 20);
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // Remetente (topo esquerdo)
+      ctx.fillStyle = p.dark;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.font = '700 26px "Courier New", monospace';
+      ctx.fillText(inFrom.value.trim() || "De: Guará", ex + 58, ey + 64);
+      ctx.font = '600 20px "Courier New", monospace';
+      ctx.fillStyle = "rgba(59,35,25,0.68)";
+      ctx.fillText((inCity.value.trim() || "GURUPI • TO").toUpperCase(), ex + 58, ey + 100);
+
+      // Etiqueta de endereço / Destinatário
+      const lx = ex + 62;
+      const ly = ey + eh - 245;
+      ctx.fillStyle = p.dark;
+      ctx.font = '800 34px "Courier New", monospace';
+      ctx.fillText(inTo.value.trim() || "Para: Você", lx, ly);
+
+      ctx.strokeStyle = "rgba(59,35,25,0.38)";
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 3; i++) {
+        const yLine = ly + 66 + i * 44;
+        ctx.beginPath();
+        ctx.moveTo(lx, yLine);
+        ctx.lineTo(lx + 460, yLine);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = p.ink;
+      ctx.font = '700 20px "Courier New", monospace';
+      ctx.fillText((inFooter.value.trim() || "correio das férias").toLowerCase(), lx, ly + 172);
+
+      // Selo colado no canto superior direito
+      renderStampLayer(W, H, ex + ew - 165, ey + 185, 0.44);
+
+      // Carimbo cruzando o canto esquerdo do selo
+      renderPostmarkLayer(W, H, ex + ew - 290, ey + 195, 0.56, Number(inAngle.value));
+    }
+
     function render() {
+      if (mode === "envelope") {
+        canvas.width = 1280;
+        canvas.height = 840;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        renderEnvelope(canvas.width, canvas.height);
+        return;
+      }
+
       const W = 960;
       const H = 960;
       canvas.width = W;
       canvas.height = H;
       ctx.clearRect(0, 0, W, H);
+      const angle = Number(inAngle.value);
 
       if (mode === "stamp") {
         renderStampLayer(W, H, W / 2, H / 2, 1.15);
       } else if (mode === "postmark") {
-        const cx = optWaves.checked ? W * 0.34 : W / 2;
-        renderPostmarkLayer(W, H, cx, H / 2, 1.05, -6);
+        const cx = (stampShape === "circle" && optWaves.checked) ? W * 0.34 : W / 2;
+        renderPostmarkLayer(W, H, cx, H / 2, 1.05, angle);
       } else {
-        // Kit Combo: selo levemente inclinado + carimbo cruzando o canto
         renderStampLayer(W, H, W * 0.42, H * 0.50, 0.98);
-        renderPostmarkLayer(W, H, W * 0.62, H * 0.44, 0.82, -14);
+        renderPostmarkLayer(W, H, W * 0.62, H * 0.44, 0.82, angle);
       }
     }
 
