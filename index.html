@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estúdio Postal ✦ Selos & Carimbos</title>
+  <style>
+    :root {
+      --bg: #1c1714;
+      --panel: #251f1b;
+      --border: rgba(255, 240, 224, 0.12);
+      --text: #f5ede6;
+      --muted: #b5a596;
+      --accent: #d97736;
+      --input-bg: #2f2722;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(217, 119, 54, 0.12), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(110, 138, 107, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 365px 1fr;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
+
+    .brand {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { font-size: 1.12rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .brand p { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .group { display: flex; flex-direction: column; gap: 5px; }
+    .group label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .mode-btn.active {
+      background: rgba(217, 119, 54, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .upload-row { display: flex; gap: 6px; }
+    .btn-upload {
+      flex: 1;
+      background: rgba(217, 119, 54, 0.13);
+      border: 1px dashed rgba(217, 119, 54, 0.55);
+      color: #f6d5bc;
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn-clear {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 0 11px;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+
+    /* Ícones */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      height: 36px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .icon-btn:hover { transform: scale(1.06); }
+    .icon-btn.active {
+      background: rgba(217, 119, 54, 0.25);
+      border-color: var(--accent);
+    }
+
+    /* Paletas */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .swatch {
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      overflow: hidden;
+    }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+    .swatch i { flex: 1; display: block; }
+
+    .toggles { display: flex; flex-direction: column; gap: 6px; }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .toggle-item input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d97736, #bf5e22);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Palco */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      gap: 14px;
+    }
+
+    .desk-mat {
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.035) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.035) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      background-color: #241e1a;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .desk-mat.paper-bg {
+      background: #f5ede2;
+    }
+
+    canvas#previewCanvas {
+      max-width: min(460px, 80vw);
+      max-height: 68vh;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .hint {
+      font-size: 0.77rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { max-height: none; border-right: none; border-bottom: 1px solid var(--border); }
+      .desk-mat { padding: 20px; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: flex !important; align-items: center; justify-content: center; min-height: 100vh; }
+      .sidebar, .hint { display: none !important; }
+      .stage { padding: 0 !important; }
+      .desk-mat { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      canvas#previewCanvas { max-width: 90mm !important; max-height: 90mm !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>📮 Estúdio Postal</h1>
+      <p>Monte selos picotados e carimbos retrô pra stories ou cartinhas.</p>
+    </div>
+
+    <div class="group">
+      <label>Modo</label>
+      <div class="mode-tabs">
+        <button type="button" class="mode-btn active" data-mode="stamp">Selo</button>
+        <button type="button" class="mode-btn" data-mode="postmark">Carimbo</button>
+        <button type="button" class="mode-btn" data-mode="combo">Kit Combo</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Foto no Selo (opcional)</label>
+      <div class="upload-row">
+        <label class="btn-upload" for="inImage" id="uploadLabel">🌻 Escolher foto</label>
+        <button type="button" class="btn-clear hidden" id="clearImageBtn">✕</button>
+        <input type="file" id="inImage" accept="image/*" hidden />
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Símbolo Central</label>
+      <div class="icon-grid" id="iconGrid">
+        <button type="button" class="icon-btn active" data-icon="sunflower">🌻</button>
+        <button type="button" class="icon-btn" data-icon="fox">🦊</button>
+        <button type="button" class="icon-btn" data-icon="moon">🌙</button>
+        <button type="button" class="icon-btn" data-icon="star">✦</button>
+        <button type="button" class="icon-btn" data-icon="heart">♡</button>
+        <button type="button" class="icon-btn" data-icon="paw">🐾</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="group">
+        <label>País / Título</label>
+        <input type="text" id="inHeader" value="TOCANTINS" maxlength="16" />
+      </div>
+      <div class="group">
+        <label>Valor / Ano</label>
+        <input type="text" id="inValue" value="2026" maxlength="10" />
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="group">
+        <label>Cidade (Carimbo)</label>
+        <input type="text" id="inCity" value="GURUPI • TO" maxlength="18" />
+      </div>
+      <div class="group">
+        <label>Data (Carimbo)</label>
+        <input type="text" id="inDate" value="24 DEZ 2026" maxlength="14" />
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Legenda / Rodapé</label>
+      <input type="text" id="inFooter" value="correio das férias" maxlength="24" />
+    </div>
+
+    <div class="group">
+      <label>Paleta (Terrosos & Pastéis)</label>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+
+    <div class="group">
+      <label>Acabamento</label>
+      <div class="toggles">
+        <label class="toggle-item">
+          <span>Efeito de tinta gasta (vintage)</span>
+          <input type="checkbox" id="optDistress" checked />
+        </label>
+        <label class="toggle-item">
+          <span>Ondinhas postais no carimbo</span>
+          <input type="checkbox" id="optWaves" checked />
+        </label>
+        <label class="toggle-item">
+          <span>Prévia em fundo claro (papel)</span>
+          <input type="checkbox" id="optPaperBg" />
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="downloadBtn">⬇ Baixar PNG Transparente (Adesivo)</button>
+      <button type="button" class="btn-secondary" id="printBtn">🖨 Imprimir</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="desk-mat" id="deskMat">
+      <canvas id="previewCanvas" width="900" height="900"></canvas>
+    </div>
+    <p class="hint">
+      O PNG já sai com <strong>fundo transparente</strong> — é só arrastar direto pros Stories ou colar numa cartinha.<br />
+      No modo <strong>Kit Combo</strong>, o carimbo cruza por cima do selo como uma carta real!
+    </p>
+  </main>
+
+  <script>
+    const PALETTES = [
+      { name: "Terracota", paper: "#f6efe4", ink: "#b4532a", dark: "#3b2319" },
+      { name: "Girassol", paper: "#fbf5e4", ink: "#c68a1f", dark: "#3b2f16" },
+      { name: "Sálvia", paper: "#eef2ea", ink: "#567054", dark: "#222e21" },
+      { name: "Areia", paper: "#f4ede2", ink: "#8b6d52", dark: "#2f251d" },
+      { name: "Pêssego", paper: "#fcf2ec", ink: "#d17e64", dark: "#402620" },
+      { name: "Céu Pastel", paper: "#edf4f8", ink: "#52829e", dark: "#1d2f3b" },
+      { name: "Lavanda", paper: "#f4f0f8", ink: "#7d6899", dark: "#2b2338" },
+      { name: "Carimbo Preto", paper: "#f3f1ed", ink: "#242220", dark: "#1a1918" }
+    ];
+
+    let mode = "stamp";
+    let currentPalette = PALETTES[0];
+    let currentIcon = "sunflower";
+    let uploadedImg = null;
+
+    const canvas = document.getElementById("previewCanvas");
+    const ctx = canvas.getContext("2d");
+    const deskMat = document.getElementById("deskMat");
+
+    const inHeader = document.getElementById("inHeader");
+    const inValue = document.getElementById("inValue");
+    const inCity = document.getElementById("inCity");
+    const inDate = document.getElementById("inDate");
+    const inFooter = document.getElementById("inFooter");
+    const optDistress = document.getElementById("optDistress");
+    const optWaves = document.getElementById("optWaves");
+    const optPaperBg = document.getElementById("optPaperBg");
+    const inImage = document.getElementById("inImage");
+    const uploadLabel = document.getElementById("uploadLabel");
+    const clearImageBtn = document.getElementById("clearImageBtn");
+
+    // Paletas
+    const paletteGrid = document.getElementById("paletteGrid");
+    PALETTES.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch" + (idx === 0 ? " active" : "");
+      btn.title = p.name;
+      btn.innerHTML = `<i style="background:${p.paper}"></i><i style="background:${p.ink}"></i><i style="background:${p.dark}"></i>`;
+      btn.addEventListener("click", () => {
+        currentPalette = p;
+        document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+      paletteGrid.appendChild(btn);
+    });
+
+    // Modos
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    // Ícones
+    document.querySelectorAll(".icon-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentIcon = btn.dataset.icon;
+        document.querySelectorAll(".icon-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    // Upload
+    inImage.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImg = img;
+          uploadLabel.textContent = "✅ Foto carregada";
+          clearImageBtn.classList.remove("hidden");
+          render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    clearImageBtn.addEventListener("click", () => {
+      uploadedImg = null;
+      inImage.value = "";
+      uploadLabel.textContent = "🌻 Escolher foto";
+      clearImageBtn.classList.add("hidden");
+      render();
+    });
+
+    optPaperBg.addEventListener("change", () => {
+      deskMat.classList.toggle("paper-bg", optPaperBg.checked);
+    });
+
+    [inHeader, inValue, inCity, inDate, inFooter, optDistress, optWaves].forEach((el) => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    // Desenha selo postal com borda picotada real
+    function drawPerforatedRect(targetCtx, x, y, w, h, r, step) {
+      targetCtx.save();
+      targetCtx.beginPath();
+      targetCtx.rect(x, y, w, h);
+      targetCtx.fill();
+
+      // Recorta os dentinhos em volta
+      targetCtx.globalCompositeOperation = "destination-out";
+      for (let px = x; px <= x + w; px += step) {
+        targetCtx.beginPath();
+        targetCtx.arc(px, y, r, 0, Math.PI * 2);
+        targetCtx.arc(px, y + h, r, 0, Math.PI * 2);
+        targetCtx.fill();
+      }
+      for (let py = y; py <= y + h; py += step) {
+        targetCtx.beginPath();
+        targetCtx.arc(x, py, r, 0, Math.PI * 2);
+        targetCtx.arc(x + w, py, r, 0, Math.PI * 2);
+        targetCtx.fill();
+      }
+      targetCtx.restore();
+    }
+
+    function drawIconSymbol(c, icon, cx, cy, size, color) {
+      c.save();
+      c.translate(cx, cy);
+      c.fillStyle = color;
+      c.strokeStyle = color;
+
+      if (icon === "sunflower") {
+        // Pétalas
+        for (let i = 0; i < 12; i++) {
+          c.save();
+          c.rotate((i * Math.PI) / 6);
+          c.beginPath();
+          c.ellipse(0, -size * 0.34, size * 0.11, size * 0.24, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        // Miolo vazado
+        c.globalCompositeOperation = "source-over";
+        c.fillStyle = currentPalette.dark;
+        c.beginPath();
+        c.arc(0, 0, size * 0.22, 0, Math.PI * 2);
+        c.fill();
+      } else if (icon === "moon") {
+        c.beginPath();
+        c.arc(0, 0, size * 0.42, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = currentPalette.paper;
+        c.beginPath();
+        c.arc(size * 0.18, -size * 0.1, size * 0.34, 0, Math.PI * 2);
+        c.fill();
+      } else if (icon === "star") {
+        c.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4 - Math.PI / 2;
+          const r = i % 2 === 0 ? size * 0.48 : size * 0.16;
+          if (i === 0) c.moveTo(Math.cos(ang) * r, Math.sin(ang) * r);
+          else c.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+        }
+        c.closePath();
+        c.fill();
+      } else if (icon === "heart") {
+        const s = size * 0.025;
+        c.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.05) {
+          const hx = s * (16 * Math.pow(Math.sin(a), 3));
+          const hy = -s * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+          if (a === 0) c.moveTo(hx, hy);
+          else c.lineTo(hx, hy);
+        }
+        c.closePath();
+        c.fill();
+      } else if (icon === "paw") {
+        c.beginPath();
+        c.ellipse(0, size * 0.14, size * 0.24, size * 0.2, 0, 0, Math.PI * 2);
+        c.fill();
+        const toes = [
+          [-0.28, -0.1], [-0.1, -0.28], [0.1, -0.28], [0.28, -0.1]
+        ];
+        toes.forEach(([tx, ty]) => {
+          c.beginPath();
+          c.ellipse(tx * size, ty * size, size * 0.09, size * 0.12, tx * 0.7, 0, Math.PI * 2);
+          c.fill();
+        });
+      } else if (icon === "fox") {
+        // Silhueta minimalista de raposinha / guará
+        c.beginPath();
+        c.moveTo(0, size * 0.36);
+        c.lineTo(-size * 0.36, -size * 0.06);
+        c.lineTo(-size * 0.26, -size * 0.42);
+        c.lineTo(-size * 0.05, -size * 0.18);
+        c.lineTo(size * 0.05, -size * 0.18);
+        c.lineTo(size * 0.26, -size * 0.42);
+        c.lineTo(size * 0.36, -size * 0.06);
+        c.closePath();
+        c.fill();
+        c.fillStyle = currentPalette.paper;
+        c.beginPath();
+        c.arc(-size * 0.12, size * 0.02, size * 0.04, 0, Math.PI * 2);
+        c.arc(size * 0.12, size * 0.02, size * 0.04, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function applyDistress(c, w, h, amount = 2600) {
+      c.save();
+      c.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < amount; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const r = Math.random() * 2.1 + 0.4;
+        c.globalAlpha = Math.random() * 0.5;
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function drawCoverImage(c, img, x, y, w, h) {
+      const ir = img.width / img.height;
+      const br = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (ir > br) { sw = img.height * br; sx = (img.width - sw) / 2; }
+      else { sh = img.width / br; sy = (img.height - sh) / 2; }
+      c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function renderStampLayer(W, H, cx, cy, scale) {
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const c = off.getContext("2d");
+
+      const p = currentPalette;
+      const sw = 480 * scale;
+      const sh = 590 * scale;
+      const x = cx - sw / 2;
+      const y = cy - sh / 2;
+
+      // Papel picotado
+      c.fillStyle = p.paper;
+      drawPerforatedRect(c, x, y, sw, sh, 12 * scale, 34 * scale);
+
+      // Moldura interna
+      const pad = 34 * scale;
+      const ix = x + pad;
+      const iy = y + pad;
+      const iw = sw - pad * 2;
+      const ih = sh - pad * 2;
+
+      c.strokeStyle = p.ink;
+      c.lineWidth = 4 * scale;
+      c.strokeRect(ix, iy, iw, ih);
+
+      // Topo: Título + Valor
+      c.fillStyle = p.ink;
+      c.textBaseline = "top";
+      c.font = `800 ${Math.round(30 * scale)}px "Courier New", monospace`;
+      c.textAlign = "left";
+      c.fillText((inHeader.value.trim() || "BRASIL").toUpperCase(), ix + 18 * scale, iy + 18 * scale);
+
+      c.textAlign = "right";
+      c.font = `800 ${Math.round(30 * scale)}px "Courier New", monospace`;
+      c.fillText(inValue.value.trim() || "2026", ix + iw - 18 * scale, iy + 18 * scale);
+
+      // Janela da arte/foto
+      const artTop = iy + 68 * scale;
+      const artH = ih - 140 * scale;
+      const artX = ix + 18 * scale;
+      const artW = iw - 36 * scale;
+
+      c.save();
+      c.fillStyle = p.ink + "1f";
+      c.fillRect(artX, artTop, artW, artH);
+      if (uploadedImg) {
+        c.beginPath();
+        c.rect(artX, artTop, artW, artH);
+        c.clip();
+        drawCoverImage(c, uploadedImg, artX, artTop, artW, artH);
+      } else {
+        drawIconSymbol(c, currentIcon, artX + artW / 2, artTop + artH / 2, 240 * scale, p.ink);
+      }
+      c.restore();
+
+      c.strokeStyle = p.ink;
+      c.lineWidth = 2.5 * scale;
+      c.strokeRect(artX, artTop, artW, artH);
+
+      // Rodapé
+      c.fillStyle = p.dark;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.font = `700 ${Math.round(23 * scale)}px "Courier New", monospace`;
+      c.fillText((inFooter.value.trim() || "correio das férias").toLowerCase(), cx, iy + ih - 34 * scale);
+
+      // Sombra suave
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.32)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 12;
+      ctx.drawImage(off, 0, 0);
+      ctx.restore();
+    }
+
+    function drawCircularText(c, text, cx, cy, radius, startAngle, endAngle, flip = false) {
+      const chars = text.split("");
+      if (chars.length === 0) return;
+      const step = (endAngle - startAngle) / Math.max(chars.length - 1, 1);
+      chars.forEach((ch, i) => {
+        const ang = startAngle + i * step;
+        c.save();
+        c.translate(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
+        c.rotate(ang + (flip ? -Math.PI / 2 : Math.PI / 2));
+        c.fillText(ch, 0, 0);
+        c.restore();
+      });
+    }
+
+    function renderPostmarkLayer(W, H, cx, cy, scale, angleDeg = -8) {
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const c = off.getContext("2d");
+
+      const p = currentPalette;
+      const inkColor = mode === "combo" ? p.dark : p.ink;
+
+      c.save();
+      c.translate(cx, cy);
+      c.rotate((angleDeg * Math.PI) / 180);
+
+      // Ondinhas laterais de cancelamento postal
+      if (optWaves.checked) {
+        c.strokeStyle = inkColor;
+        c.lineWidth = 4.5 * scale;
+        c.lineCap = "round";
+        for (let row = -2; row <= 2; row++) {
+          const yOff = row * 34 * scale;
+          c.beginPath();
+          for (let wx = 175 * scale; wx <= 385 * scale; wx += 8 * scale) {
+            const wy = yOff + Math.sin((wx / (24 * scale))) * (10 * scale);
+            if (wx === 175 * scale) c.moveTo(wx, wy);
+            else c.lineTo(wx, wy);
+          }
+          c.stroke();
+        }
+      }
+
+      // Círculos concêntricos do carimbo
+      c.strokeStyle = inkColor;
+      c.lineWidth = 7 * scale;
+      c.beginPath();
+      c.arc(0, 0, 155 * scale, 0, Math.PI * 2);
+      c.stroke();
+
+      c.lineWidth = 3 * scale;
+      c.beginPath();
+      c.arc(0, 0, 108 * scale, 0, Math.PI * 2);
+      c.stroke();
+
+      // Texto curvo superior e inferior
+      c.fillStyle = inkColor;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.font = `800 ${Math.round(24 * scale)}px "Courier New", monospace`;
+
+      const cityText = (inCity.value.trim() || "GURUPI • TO").toUpperCase();
+      drawCircularText(c, cityText, 0, 0, 132 * scale, -Math.PI * 0.82, -Math.PI * 0.18, false);
+
+      const footText = (inFooter.value.trim() || "CORREIO").toUpperCase().slice(0, 18);
+      drawCircularText(c, footText, 0, 0, 132 * scale, Math.PI * 0.80, Math.PI * 0.20, true);
+
+      // Faixa central de data
+      c.beginPath();
+      c.moveTo(-98 * scale, -28 * scale);
+      c.lineTo(98 * scale, -28 * scale);
+      c.moveTo(-98 * scale, 28 * scale);
+      c.lineTo(98 * scale, 28 * scale);
+      c.lineWidth = 3 * scale;
+      c.stroke();
+
+      c.font = `800 ${Math.round(24 * scale)}px "Courier New", monospace`;
+      c.fillText((inDate.value.trim() || "24 DEZ 2026").toUpperCase(), 0, 0);
+
+      // Mini estrelinhas
+      c.font = `700 ${Math.round(22 * scale)}px sans-serif`;
+      c.fillText("✦", 0, -56 * scale);
+      c.fillText("✦", 0, 56 * scale);
+
+      c.restore();
+
+      if (optDistress.checked) applyDistress(c, W, H, 2800);
+
+      ctx.save();
+      ctx.globalAlpha = mode === "combo" ? 0.86 : 0.96;
+      ctx.drawImage(off, 0, 0);
+      ctx.restore();
+    }
+
+    function render() {
+      const W = 960;
+      const H = 960;
+      canvas.width = W;
+      canvas.height = H;
+      ctx.clearRect(0, 0, W, H);
+
+      if (mode === "stamp") {
+        renderStampLayer(W, H, W / 2, H / 2, 1.15);
+      } else if (mode === "postmark") {
+        const cx = optWaves.checked ? W * 0.34 : W / 2;
+        renderPostmarkLayer(W, H, cx, H / 2, 1.05, -6);
+      } else {
+        // Kit Combo: selo levemente inclinado + carimbo cruzando o canto
+        renderStampLayer(W, H, W * 0.42, H * 0.50, 0.98);
+        renderPostmarkLayer(W, H, W * 0.62, H * 0.44, 0.82, -14);
+      }
+    }
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const name = (inCity.value.trim() || "postal").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const link = document.createElement("a");
+      link.download = `${mode}-${name}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    render();
+  </script>
+</body>
+</html>
